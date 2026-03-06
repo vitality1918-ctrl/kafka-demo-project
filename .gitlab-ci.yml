@@ -1,0 +1,20 @@
+stages:
+  - build
+  - test
+
+variables:
+  DOCKER_DRIVER: overlay2
+
+build_image:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - docker build -t kafka-demo-app:ci .
+
+test_app_syntax:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - python -m py_compile app/main.py
